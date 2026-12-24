@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cinema Assessment — An Examination of Cinema</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="journal-home">
+
+    <div class="publication-bar">
+        <span>THE CINEMA JOURNAL</span>
+        <span>VOLUME I <i>·</i> NO. 001 <i>·</i> 2026</span>
+        <span>AN INDEPENDENT STUDY OF THE MOVING IMAGE</span>
+    </div>
+
+    <header class="navbar">
+        <a href="/" class="brand">
+            CINEMA <span>ASSESSMENT</span>
+        </a>
+
+        <nav>
+            <a href="#about">ABOUT</a>
+            <a href="#assessment-info">THE ASSESSMENT</a>
+            <a href="#dimensions">DIMENSIONS</a>
+        </nav>
+
+        <a href="#assessment-info" class="nav-cta">BEGIN TEST ↗</a>
+    </header>
+
+
+    <main>
+
+        <section class="hero" id="about">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="line"></span>
+                    AN EXAMINATION OF CINEMA
+                    <span class="year">EST. 2026</span>
+                </div>
+
+                <h1>
+                    How well do you<br>
+                    <em>really</em> know cinema?
+                </h1>
+
+                <p class="hero-description">
+                    Beyond the screen. Beyond the stories.
+                    An exploration of your understanding of
+                    the art, craft and history of filmmaking.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{{ url_for('start_assessment') }}" class="primary-button">
+                        Begin the assessment <span>↗</span>
+                    </a>
+
+                    <span class="duration">
+                        120 QUESTIONS · UNT​​IMED
+                    </span>
+                </div>
+
+                <div class="hero-note">
+                    <span>01</span>
+                    <p>
+                        For those who watch films.
+                        And those who look closer.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <figure class="hero-art hero-film-still">
+                <div class="film-edge film-edge-right" aria-hidden="true"><span>024</span></div>
+                <img src="{{ url_for('static', filename='images/hero-astronaut.jpg') }}" alt="A solitary astronaut crossing a vast, barren landscape beneath a swirling sky">
+                <figcaption><span>FIG. 01</span><em>THE LANGUAGE OF CINEMA</em><span>AN IMAGE IN MOTION</span></figcaption>
+            </figure>
+
+        </section>
+
+        <section class="cinema-interlude" aria-label="A study in moving images">
+            <figure class="projector-plate">
+                <img src="{{ url_for('static', filename='images/projector.jpg') }}" alt="An old film projector casting light">
+                <figcaption>THE MECHANICS OF MEMORY <span>PLATE 02</span></figcaption>
+            </figure>
+            <blockquote class="cinema-quote">
+                <p>Cinema is a language of images,but it speaks to something deeper than words.</p>
+                <cite>By: Andreï Tarkovsky</cite>
+            </blockquote>
+            <figure class="contact-plate">
+                <img src="{{ url_for('static', filename='images/contact-sheet.jpg') }}" alt="Three frames from a monochrome cinematic sequence">
+                <figcaption><span>FRAME 01</span><span>FRAME 02</span><span>FRAME 03</span></figcaption>
+            </figure>
+        </section>
+
+        <div class="journal-running-head">
+            <span>EDITORIAL</span>
+            <span>ON THE LANGUAGE OF CINEMA</span>
+            <span>01 / 04</span>
+        </div>
+
+        <section class="philosophy" id="philosophy">
+
+            <div class="section-heading">
+                <span class="section-label">BEYOND FILM TRIVIA</span>
+
+                <h2>
+                    Knowing cinema is<br>
+                    <em>knowing more than films.</em>
+                </h2>
+            </div>
+
+            <div class="philosophy-content">
+
+                <p class="philosophy-lead">
+                    It is understanding how images communicate,
+                    how stories are constructed, how filmmakers
+                    shape meaning, and how cinema has evolved
+                    across cultures and generations.
+                </p>
+
+                <p class="philosophy-description">
+                    From the language of cinematography to the
+                    history of world cinema, this assessment
+                    explores the many dimensions that make
+                    filmmaking one of the most fascinating art forms.
+                </p>
+
+            </div>
+
+            <div class="section-footer">
+                <span>12 DIMENSIONS OF CINEMA</span>
+                <span>01 — 12</span>
+            </div>
+
+        </section>
+
+        <div class="journal-running-head">
+            <span>THE INDEX</span>
+            <span>TWELVE FIELDS OF STUDY</span>
+            <span>02 / 04</span>
+        </div>
+
+        <section class="dimensions" id="dimensions">
+
+            <div class="dimensions-header">
+                <div>
+                    <span class="section-label">THE ANATOMY OF CINEMA</span>
+                    <h2>What we <em>examine.</em></h2>
+                </div>
+
+                <p>
+                    Twelve dimensions. One discipline.
+                    A broader understanding of the moving image.
+                </p>
+            </div>
+
+            <div class="dimensions-grid">
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-01.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">01</span>
+                    <h3>Film Knowledge</h3>
+                    <p>Stories, characters, filmographies and the details that stay with us.</p>
+                </article>
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-02.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">02</span>
+                    <h3>Directorial Literacy</h3>
+                    <p>Recognising the vision, signatures and methods of filmmakers.</p>
+                </article>
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-03.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">03</span>
+                    <h3>Cinematography</h3>
+                    <p>Understanding composition, lighting, movement and visual language.</p>
+                </article>
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-04.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">04</span>
+                    <h3>Film Editing</h3>
+                    <p>How rhythm, transitions and structure shape what we experience.</p>
+                </article>
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-05.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">05</span>
+                    <h3>Sound & Music</h3>
+                    <p>The scores, silences and soundscapes behind the image.</p>
+                </article>
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-06.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">06</span>
+                    <h3>Screenwriting</h3>
+                    <p>Character, dialogue, conflict and the architecture of storytelling.</p>
+                </article>
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-07.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">07</span>
+                    <h3>Film History</h3>
+                    <p>The movements, innovations and milestones that shaped cinema.</p>
+                </article>
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-08.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">08</span>
+                    <h3>World Cinema</h3>
+                    <p>Exploring filmmaking traditions across cultures and continents.</p>
+                </article>
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-09.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">09</span>
+                    <h3>Film Theory</h3>
+                    <p>Interpretation, symbolism, authorship and the meaning of images.</p>
+                </article>
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-10.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">10</span>
+                    <h3>Genres & Forms</h3>
+                    <p>The conventions, evolution and reinvention of cinematic genres.</p>
+                </article>
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-11.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">11</span>
+                    <h3>Production & Industry</h3>
+                    <p>The craft, people and systems behind bringing films to life.</p>
+                </article>
+
+                <article class="dimension-card">
+                    <img class="dimension-image" src="{{ url_for('static', filename='images/dimension-12.jpg') }}" alt="" loading="lazy">
+                    <span class="dimension-number">12</span>
+                    <h3>Cinema Connections</h3>
+                    <p>Influences, collaborations, adaptations and cinematic legacies.</p>
+                </article>
+
+            </div>
+
+            <div class="dimensions-footer">
+                <span>12 FIELDS OF CINEMATIC KNOWLEDGE</span>
+                <span>THE FRAME IS ONLY THE BEGINNING.</span>
+            </div>
+
+        </section>
+
+        <div class="journal-running-head">
+            <span>THE METHOD</span>
+            <span>HOW THE EXAMINATION WORKS</span>
+            <span>03 / 04</span>
+        </div>
+
+        <section class="examination" id="assessment-info">
+            <div class="exam-top">
+                <span class="section-label">BEFORE THE FIRST FRAME</span>
+                <span class="exam-edition">THE EXAMINATION · 001</span>
+            </div>
+
+            <div class="exam-heading">
+                <h2>
+                    An assessment of<br>
+                    <em>cinematic understanding.</em>
+                </h2>
+
+                <p>
+                    Designed to examine not just what you remember,
+                    but how deeply you understand the language,
+                    history and craft of cinema.
+                </p>
+            </div>
+
+            <div class="exam-facts">
+
+                <div class="exam-fact">
+                    <span class="fact-number">120</span>
+                    <h3>Questions</h3>
+                    <p>Across twelve dimensions of cinematic knowledge.</p>
+                </div>
+
+                <div class="exam-fact">
+                    <span class="fact-number">04</span>
+                    <h3>Choices</h3>
+                    <p>Four possible answers. Exactly one correct response.</p>
+                </div>
+
+                <div class="exam-fact">
+                    <span class="fact-number">∞</span>
+                    <h3>Your own pace</h3>
+                    <p>Untimed. Take the time you need to think.</p>
+                </div>
+
+                <div class="exam-fact">
+                    <span class="fact-number">01</span>
+                    <h3>Complete picture</h3>
+                    <p>Receive your overall score and detailed domain results.</p>
+                </div>
+
+            </div>
+
+            <div class="scoring-note">
+
+                <div class="scoring-label">
+                    <span class="section-label">ON SCORING & RESULTS</span>
+                </div>
+
+                <div class="scoring-content">
+                    <h3>Knowledge, not speed.</h3>
+
+                    <p>
+                        Every question carries equal importance within
+                        its assigned dimension. There is no negative
+                        marking and no reward for answering quickly.
+                    </p>
+
+                    <p>
+                        Once you complete the assessment, your results
+                        will reveal your overall Cinema Knowledge Score,
+                        performance across individual dimensions and
+                        explanations for the questions.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="exam-bottom">
+                <span>TAKE YOUR TIME. LOOK CLOSER.</span>
+                <span>END OF INTRODUCTION ↓</span>
+            </div>
+
+        </section>
+
+
+        <div class="journal-running-head journal-running-head-dark">
+            <span>THE INVITATION</span>
+            <span>THE FINAL PAGE</span>
+            <span>04 / 04</span>
+        </div>
+
+        <section class="closing-section">
+
+            <span class="section-label">THE SCREEN IS YOURS</span>
+
+            <h2>
+                The lights are dimming.<br>
+                <em>Are you ready?</em>
+            </h2>
+
+            <p>
+                One hundred and twenty questions.
+                Twelve dimensions of cinema.
+                A chance to discover how much you really know.
+            </p>
+
+            <a href="{{ url_for('start_assessment') }}" class="closing-button">
+                Begin your assessment <span>↗</span>
+            </a>
+
+            <div class="closing-detail">
+                <span>NO TIME LIMITS. NO SHORTCUTS.</span>
+                <span>JUST CINEMA.</span>
+            </div>
+
+        </section>
+
+        <footer class="journal-footer">
+            <a href="/" class="footer-brand">CINEMA<br>ASSESSMENT</a>
+            <p>A journal and assessment<br>for those who love cinema.</p>
+            <nav aria-label="Footer navigation">
+                <a href="#about">ABOUT</a>
+                <a href="#assessment-info">THE ASSESSMENT</a>
+                <a href="#dimensions">DIMENSIONS</a>
+            </nav>
+            <span class="footer-edition">VOL. I, NO. 1<br>© 2026 CINEMA ASSESSMENT</span>
+        </footer>
+
+        <section class="intro-strip" id="assessment">
+            <p>
+                CINEMA IS MORE THAN WHAT WE SEE.
+                IT IS WHAT WE UNDERSTAND.
+            </p>
+
+            <span>SCROLL TO EXPLORE ↓</span>
+        </section>
+
+    </main>
+
+</body>
+</html>

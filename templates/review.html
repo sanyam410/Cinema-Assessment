@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review | Cinema Assessment</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="review-page">
+
+    <header class="assessment-masthead">
+        <a href="/" class="brand">CINEMA <span>ASSESSMENT</span></a>
+        <span>THE EXAMINATION · REVIEW</span>
+    </header>
+
+    <section class="review-intro">
+
+        <span class="section-label">BEFORE THE FINAL FRAME</span>
+
+        <h1>Take one last<br><em>look back.</em></h1>
+
+        <p>
+            Review your responses before submitting.
+            Every question deserves a considered answer.
+        </p>
+
+    </section>
+
+
+    <section class="review-summary">
+
+        <div>
+            <strong>{{ total - unanswered }}</strong>
+            <span>ANSWERED</span>
+        </div>
+
+        <div>
+            <strong>{{ unanswered }}</strong>
+            <span>UNANSWERED</span>
+        </div>
+
+        <div>
+            <strong>{{ total }}</strong>
+            <span>TOTAL QUESTIONS</span>
+        </div>
+
+    </section>
+
+
+    <section class="question-overview">
+
+        <div class="overview-heading">
+            <h2>Your answer sheet.</h2>
+            <span>{{ total }} QUESTIONS</span>
+        </div>
+
+        <div class="question-grid">
+
+            {% for item in question_status %}
+
+            <a
+                href="{{ url_for('question', number=item.number) }}"
+                class="question-tile {% if item.answered %}answered{% else %}unanswered{% endif %}"
+                title="Question {{ item.number + 1 }}"
+            >
+                {{ "%02d" | format(item.number + 1) }}
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="review-legend">
+            <span><i class="answered-dot"></i> Answered</span>
+            <span><i class="unanswered-dot"></i> Unanswered</span>
+        </div>
+
+    </section>
+
+
+    <section class="submission-area">
+
+        {% if unanswered > 0 %}
+
+        <p class="review-warning">
+            You have {{ unanswered }} unanswered question(s).
+            You can still revisit them before submitting.
+        </p>
+
+        {% else %}
+
+        <p class="review-ready">
+            All questions have been answered. Your assessment is ready.
+        </p>
+
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('submit_assessment') }}">
+
+            <button type="submit" class="primary-button">
+                Submit assessment →
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <footer class="assessment-footer">
+        <span>TAKE YOUR TIME. LOOK CLOSER.</span>
+        <span>THE FINAL FRAME AWAITS.</span>
+    </footer>
+
+</main>
+
+</body>
+</html>

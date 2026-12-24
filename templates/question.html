@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment | Cinema Assessment</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="question-page">
+
+    <header class="assessment-masthead">
+
+        <a href="/" class="brand">CINEMA <span>ASSESSMENT</span></a>
+
+        <span>THE EXAMINATION · 2026</span>
+
+    </header>
+
+
+    <div class="question-progress">
+
+        <div style="width: {{ ((number + 1) / total) * 100 }}%"></div>
+
+    </div>
+
+
+    <div class="assessment-information">
+
+        <span>QUESTION {{ "%03d" | format(number + 1) }}</span>
+
+        <span>{{ number + 1 }} OF {{ total }}</span>
+
+    </div>
+
+
+    <section class="question-content">
+
+        <div class="question-category">
+            <span class="section-label">{{ question.dimension }}</span>
+            <span class="question-subtopic">{{ question.subtopic }}</span>
+        </div>
+
+
+        <h1 class="question-title">
+            {{ question.question }}
+        </h1>
+
+
+        <p class="answer-instruction">
+            SELECT ONE ANSWER
+        </p>
+
+
+        <form method="POST">
+
+            <div class="answer-options">
+
+                {% for option in question.options %}
+
+                <label class="answer-option">
+
+                    <input
+                        type="radio"
+                        name="answer"
+                        value="{{ loop.index0 }}"
+                        {% if saved_answer == loop.index0 %}checked{% endif %}
+                    >
+
+                    <span class="option-letter">
+                        {{ ["A", "B", "C", "D"][loop.index0] }}
+                    </span>
+
+                    <span class="option-text">{{ option }}</span>
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+
+            {% if error %}
+                <p class="form-error">{{ error }}</p>
+            {% endif %}
+
+
+            <div class="question-navigation">
+
+                {% if number > 0 %}
+
+                <button
+                    type="submit"
+                    name="navigation"
+                    value="previous"
+                    class="previous-button"
+                    formnovalidate
+                >
+                    ← Previous
+                </button>
+
+                {% else %}
+
+                <span></span>
+
+                {% endif %}
+
+
+                <button
+                    type="submit"
+                    name="navigation"
+                    value="next"
+                    class="primary-button"
+                >
+
+                    {% if number + 1 == total %}
+                        Review assessment →
+                    {% else %}
+                        Next question →
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <footer class="assessment-footer">
+
+        <span>TAKE YOUR TIME. LOOK CLOSER.</span>
+
+        <span>NO TIME LIMIT</span>
+
+    </footer>
+
+</main>
+
+</body>
+</html>

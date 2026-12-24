@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f2efe7">
+    <title>Your Results | Cinema Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="results-document">
+
+<main class="final-results results-redesign">
+
+    <header class="assessment-masthead results-masthead">
+        <a href="/" class="brand">CINEMA <span>ASSESSMENT</span></a>
+        <span class="masthead-note">YOUR ASSESSMENT REPORT <i>·</i> EST. 2026</span>
+    </header>
+
+    <section class="results-hero results-hero-new">
+        <div class="results-hero-copy">
+            <span class="section-label">THE EXAMINATION IS COMPLETE</span>
+            <h1>Your relationship<br>with <em>cinema.</em></h1>
+            <p class="results-intro">
+                A record of what you know, what you recognise, and where there is
+                still more to discover.
+            </p>
+        </div>
+
+        <div class="results-score-panel">
+            <div class="score-kicker">YOUR OVERALL SCORE</div>
+            <div class="score-display score-display-new">
+                <strong>{{ results.overall_percentage }}</strong>
+                <span>%</span>
+            </div>
+
+            {% if results.overall_percentage >= 85 %}
+                <p class="score-verdict">An exceptional command of cinema.</p>
+                <span class="score-level">DISTINGUISHED</span>
+            {% elif results.overall_percentage >= 70 %}
+                <p class="score-verdict">A strong understanding of the art form.</p>
+                <span class="score-level">ACCOMPLISHED</span>
+            {% elif results.overall_percentage >= 55 %}
+                <p class="score-verdict">A growing understanding of cinema.</p>
+                <span class="score-level">DEVELOPING</span>
+            {% elif results.overall_percentage >= 40 %}
+                <p class="score-verdict">A foundation to build upon.</p>
+                <span class="score-level">IN PROGRESS</span>
+            {% else %}
+                <p class="score-verdict">Every frame is another opportunity to learn.</p>
+                <span class="score-level">THE JOURNEY BEGINS</span>
+            {% endif %}
+        </div>
+
+        <div class="results-hero-foot">
+            <span>ASSESSMENT COMPLETE</span>
+            <span>{{ results.total_questions }} QUESTIONS <i>·</i> UNTImED</span>
+        </div>
+    </section>
+
+    <section class="results-summary" aria-label="Assessment summary">
+        <div class="summary-cell">
+            <span class="summary-number">{{ results.total_correct }}</span>
+            <span class="summary-label">CORRECT ANSWERS</span>
+        </div>
+        <div class="summary-cell">
+            <span class="summary-number">{{ results.total_questions - results.total_correct }}</span>
+            <span class="summary-label">INCORRECT ANSWERS</span>
+        </div>
+        <div class="summary-cell">
+            <span class="summary-number">{{ results.total_questions }}</span>
+            <span class="summary-label">QUESTIONS ANSWERED</span>
+        </div>
+        <div class="summary-cell summary-note">
+            <span class="summary-note-mark">12</span>
+            <span class="summary-label">DIMENSIONS OF CINEMA</span>
+        </div>
+    </section>
+
+    <section class="results-domains results-domains-new">
+        <div class="results-section-heading results-heading-new">
+            <div>
+                <span class="section-label">THE BREAKDOWN</span>
+                <h2>The shape of<br><em>your knowledge.</em></h2>
+            </div>
+            <p>Every dimension reveals a different way of understanding the moving image.</p>
+        </div>
+
+        <div class="domain-results-grid">
+            {% for dimension, score in results.domain_results.items() %}
+            <article class="domain-result-card">
+                <div class="domain-card-top">
+                    <span class="domain-index">{{ "%02d" | format(loop.index) }}</span>
+                    <span class="domain-percentage">{{ score.percentage }}%</span>
+                </div>
+                <h3>{{ dimension }}</h3>
+                <div class="domain-card-bottom">
+                    <span>{{ score.correct }} of {{ score.total }} correct</span>
+                    <span class="domain-bar domain-bar-new">
+                        <span style="width: {{ score.percentage }}%"></span>
+                    </span>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="domain-footnote">
+            <span>01 — 12</span>
+            <span>NO SINGLE DIMENSION TELLS THE WHOLE STORY.</span>
+        </div>
+    </section>
+
+    <section class="answer-review answer-review-new">
+        <div class="results-section-heading results-heading-new review-heading-new">
+            <div>
+                <span class="section-label">A CLOSER LOOK</span>
+                <h2>The questions,<br><em>reconsidered.</em></h2>
+            </div>
+            <p>Understanding why an answer is right matters just as much as getting it right.</p>
+        </div>
+
+        <div class="review-list">
+            {% for question in assessment %}
+            {% set selected = answers.get(question.id) %}
+            {% set is_correct = selected == question.correct_answer %}
+
+            <article class="review-card review-card-new">
+                <div class="review-card-rail">
+                    <span class="review-number">{{ "%03d" | format(loop.index) }}</span>
+                    {% if is_correct %}
+                        <span class="review-state review-state-correct">CORRECT</span>
+                    {% else %}
+                        <span class="review-state review-state-incorrect">INCORRECT</span>
+                    {% endif %}
+                </div>
+
+                <div class="review-card-content">
+                    <h3>{{ question.question }}</h3>
+
+                    <div class="review-response-grid">
+                        <div class="response-block">
+                            <span class="response-label">YOUR ANSWER</span>
+                            <p class="{% if is_correct %}response-correct{% else %}response-wrong{% endif %}">
+                                {% if selected is not none %}
+                                    {{ question.options[selected] }}
+                                {% else %}
+                                    Not answered
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        {% if not is_correct %}
+                        <div class="response-block response-correct-block">
+                            <span class="response-label">CORRECT ANSWER</span>
+                            <p>{{ question.options[question.correct_answer] }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="explanation explanation-new">
+                        <span>THE EXPLANATION</span>
+                        <p>{{ question.explanation }}</p>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="results-closing">
+        <span class="section-label">THE FRAME IS NEVER THE END</span>
+        <h2>There is always<br><em>more to discover.</em></h2>
+        <p>Keep watching. Keep questioning. Keep looking closer.</p>
+        <a href="/" class="results-home-link">RETURN TO CINEMA ASSESSMENT <span>↗</span></a>
+    </section>
+
+    <footer class="results-footer results-footer-new">
+        <span>EVERY FRAME HAS SOMETHING TO SAY.</span>
+        <span>CINEMA ASSESSMENT <i>·</i> 2026</span>
+    </footer>
+
+</main>
+
+</body>
+</html>
