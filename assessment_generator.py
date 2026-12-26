@@ -10,18 +10,18 @@ from question_loader import load_questions
 # blueprint when our question bank is ready.
 
 TEST_BLUEPRINT = {
-     "Film Knowledge": 10,
-    "Directorial Literacy": 10,
-    "Cinematography": 10,
-    "Film Editing": 10,
-    "Sound & Music": 10,
-    "Screenwriting": 10,
-    "Film History": 10,
-    "World Cinema": 10,
-    "Film Theory": 10,
-    "Genres & Forms": 10,
-    "Production & Industry": 10,
-    "Cinema Connections": 10
+     "Film Knowledge": 1,
+    "Directorial Literacy": 1,
+    "Cinematography": 1,
+    "Film Editing": 1,
+    "Sound & Music": 1,
+    "Screenwriting": 1,
+    "Film History": 1,
+    "World Cinema": 1,
+    "Film Theory": 1,
+    "Genres & Forms": 1,
+    "Production & Industry": 1,
+    "Cinema Connections": 1
 }
 
 
