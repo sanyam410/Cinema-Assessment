@@ -140,7 +140,7 @@ def load_questions():
 
 if __name__ == "__main__":
 
-    questions = load_questions()
+    questions = load_json_questions()
 
     print("MongoDB question bank validated successfully!")
     print(f"Total questions: {len(questions)}")
