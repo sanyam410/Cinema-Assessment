@@ -12,6 +12,48 @@ from assessment_generator import generate_assessment, TEST_BLUEPRINT
 from scoring import calculate_results
 
 
+# Display a cinematic intermission after these many completed questions.
+# The values are independent of question IDs and do not affect scoring.
+INTERMISSIONS = {
+    10: {
+        "quote": "I'm gonna make him an offer he can't refuse.",
+        "film": "THE GODFATHER",
+        "year": "1972",
+        "director": "Francis Ford Coppola",
+    },
+    25: {
+        "quote": "You're gonna need a bigger boat.",
+        "film": "JAWS",
+        "year": "1975",
+        "director": "Steven Spielberg",
+    },
+    40: {
+        "quote": "I'm sorry, Dave. I'm afraid I can't do that.",
+        "film": "2001: A SPACE ODYSSEY",
+        "year": "1968",
+        "director": "Stanley Kubrick",
+    },
+    60: {
+        "quote": "Here's looking at you, kid.",
+        "film": "CASABLANCA",
+        "year": "1942",
+        "director": "Michael Curtiz",
+    },
+    80: {
+        "quote": "I'm ready for my close-up.",
+        "film": "SUNSET BOULEVARD",
+        "year": "1950",
+        "director": "Billy Wilder",
+    },
+    100: {
+        "quote": "All those moments will be lost in time, like tears in rain.",
+        "film": "BLADE RUNNER",
+        "year": "1982",
+        "director": "Ridley Scott",
+    },
+}
+
+
 app = Flask(__name__)
 
 import os
@@ -135,8 +177,13 @@ def question(number):
                 url_for("question", number=number - 1)
             )
 
-        # Move forwards
+        # Move forwards. Intermissions sit between questions and are not
+        # stored in the assessment, so question numbering and scoring stay intact.
         if number + 1 < total:
+            completed = number + 1
+            if completed in INTERMISSIONS:
+                return redirect(url_for("intermission", after=completed))
+
             return redirect(
                 url_for("question", number=number + 1)
             )
@@ -152,6 +199,23 @@ def question(number):
         total=total,
         saved_answer=saved_answer,
         error=None
+    )
+
+
+@app.route("/intermission/<int:after>")
+def intermission(after):
+    attempt = get_current_attempt()
+
+    if not attempt:
+        return redirect(url_for("home"))
+
+    if after not in INTERMISSIONS or after > len(attempt["assessment"]):
+        return redirect(url_for("question", number=min(max(after, 0), len(attempt["assessment"]) - 1)))
+
+    return render_template(
+        "intermission.html",
+        intermission=INTERMISSIONS[after],
+        after=after,
     )
 
 

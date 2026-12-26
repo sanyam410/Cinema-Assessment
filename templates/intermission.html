@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f1eee6">
+    <title>A Moment Between Frames | Cinema Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="intermission-document">
+<main class="cinematic-intermission">
+    <header class="assessment-masthead intermission-masthead">
+        <a href="/" class="brand">CINEMA <span>ASSESSMENT</span></a>
+        <span>THE EXAMINATION · 2026</span>
+    </header>
+
+    <section class="intermission-content">
+        <span class="intermission-kicker">A CINEMATIC INTERMISSION <i>·</i> {{ "%03d" | format(after) }}</span>
+        <div class="intermission-rule"><span></span></div>
+        <blockquote class="intermission-quote">“{{ intermission.quote }}”</blockquote>
+        <div class="intermission-credit">
+            <span class="intermission-film">{{ intermission.film }}</span>
+            <span>{{ intermission.year }} <i>·</i> DIRECTED BY {{ intermission.director | upper }}</span>
+        </div>
+        <p class="intermission-note">A moment between frames. The examination continues.</p>
+        <a class="intermission-continue" href="{{ url_for('question', number=after) }}">
+            CONTINUE THE ASSESSMENT <span>↗</span>
+        </a>
+    </section>
+
+    <footer class="assessment-footer intermission-footer">
+        <span>{{ after }} QUESTIONS COMPLETE</span>
+        <span>THE NEXT FRAME AWAITS</span>
+    </footer>
+</main>
+</body>
+</html>

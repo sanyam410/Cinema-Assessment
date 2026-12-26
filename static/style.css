@@ -2902,3 +2902,198 @@ h1 em {
     .results-footer-new { align-items: flex-start; flex-direction: column; justify-content: center; gap: 10px; }
 }
 
+
+
+/* =========================================================
+   CINEMATIC REFERENCES & ASSESSMENT INTERMISSIONS
+   ========================================================= */
+.film-attribution,
+.film-reference {
+    display: block;
+    margin-top: 8px;
+    color: var(--green);
+    font-family: "DM Sans", sans-serif;
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    line-height: 1.7;
+}
+.journal-home .hero-note p {
+    max-width: 390px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.journal-home .cinema-quote p {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(22px, 2.4vw, 31px);
+    line-height: 1.35;
+}
+.journal-home .cinema-quote cite {
+    display: block;
+    margin-top: 15px;
+    color: var(--green);
+    font-family: "DM Sans", sans-serif;
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+.journal-home .dimensions-header > p .film-reference {
+    margin-top: 13px;
+}
+.journal-home .closing-detail span:first-child {
+    max-width: 75%;
+    line-height: 1.8;
+}
+
+.results-film-interlude {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 12px 25px;
+    margin-top: 42px;
+    padding: 25px 0 0;
+    border-top: 1px solid var(--border);
+}
+.results-film-interlude .section-label {
+    grid-column: 1 / -1;
+}
+.results-film-interlude blockquote {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(22px, 3vw, 31px);
+    line-height: 1.3;
+}
+.results-film-interlude cite,
+.results-film-attribution {
+    color: var(--muted);
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+.results-film-attribution {
+    display: block;
+    margin-top: 12px;
+    color: #b7c2b2;
+}
+.results-closing > p {
+    max-width: 600px;
+    margin: 0 auto;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(18px, 2.2vw, 23px);
+    font-style: italic;
+}
+
+.intermission-document {
+    --paper: #f1eee6;
+    --ink: #191b18;
+    --green: #294b38;
+    --muted: #77766e;
+    --border: #d5d0c4;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.42), transparent 48%),
+        var(--paper);
+    color: var(--ink);
+}
+.cinematic-intermission {
+    width: min(100%, 1050px);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 35px clamp(22px, 5.5vw, 65px);
+    display: flex;
+    flex-direction: column;
+}
+.intermission-masthead {
+    border-bottom: 3px double var(--border);
+}
+.intermission-content {
+    width: min(100%, 760px);
+    margin: auto;
+    padding: 85px 0;
+}
+.intermission-kicker {
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.intermission-kicker i {
+    padding: 0 5px;
+    font-style: normal;
+}
+.intermission-rule {
+    width: 100%;
+    height: 1px;
+    margin: 28px 0 35px;
+    background: var(--border);
+}
+.intermission-rule span {
+    display: block;
+    width: 42px;
+    height: 2px;
+    background: var(--green);
+}
+.intermission-quote {
+    max-width: 730px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(38px, 6.5vw, 76px);
+    font-weight: 400;
+    line-height: 1.13;
+    letter-spacing: -1.5px;
+}
+.intermission-credit {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+.intermission-film {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.intermission-note {
+    margin-top: 55px;
+    color: var(--muted);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+}
+.intermission-continue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    width: fit-content;
+    margin-top: 28px;
+    padding: 17px 21px;
+    background: var(--green);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+.intermission-continue:hover {
+    background: #203e2d;
+    transform: translateY(-2px);
+}
+.intermission-footer {
+    margin-top: auto;
+}
+@media (max-width: 600px) {
+    .cinematic-intermission { padding: 25px 7%; }
+    .intermission-content { padding: 65px 0; }
+    .intermission-quote { font-size: clamp(37px, 10vw, 54px); }
+    .intermission-note { margin-top: 40px; }
+    .intermission-footer { gap: 12px; font-size: 8px; }
+    .results-film-interlude { grid-template-columns: 1fr; }
+    .journal-home .closing-detail span:first-child { max-width: 100%; }
+}
